@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Islamic Auto Video Studio</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_templates">Templates</string>
+    <string name="nav_library">Text Library</string>
+    <string name="nav_videos">Videos</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Notifications -->
+    <string name="channel_automation_name">Daily Video Automation</string>
+    <string name="channel_automation_desc">Notifications for completed videos, insufficient content, and automation alerts.</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_app_emblem">Islamic Auto Video Studio emblem</string>
+    <string name="cd_play_video">Play video preview</string>
+    <string name="cd_share_video">Share video</string>
+    <string name="cd_export_video">Save video to gallery</string>
+    <string name="cd_delete_video">Delete video</string>
+    <string name="cd_regenerate_video">Regenerate video</string>
+    <string name="cd_edit_item">Edit content item</string>
+    <string name="cd_delete_item">Delete content item</string>
+    <string name="cd_approve_draft">Approve draft</string>
+    <string name="cd_reject_draft">Discard draft</string>
+</resources>

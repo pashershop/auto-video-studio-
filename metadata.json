@@ -1,0 +1,8 @@
+{
+  "name": "Islamic Auto Video Studio",
+  "description": "Offline-first native Android studio that automatically generates two daily 9:16 Islamic text videos from a reusable template, verified local library, and optional AI drafts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
