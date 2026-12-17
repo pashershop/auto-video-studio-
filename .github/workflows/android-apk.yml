@@ -15,44 +15,49 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21 (Temurin)
+      - name: Set up JDK 17 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
           cache: gradle
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licenses & install API 36.1
+      - name: Accept Android SDK licenses and install Compile SDK 36.1
         run: |
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platform-tools" "build-tools;36.0.0" "platforms;android-36.1"
 
-      - name: Prepare debug keystore for signing
+      - name: Ensure debug.keystore exists for Gradle debug signing
         run: |
           if [ ! -f debug.keystore ]; then
-            if [ -f debug.keystore.base64 ]; then
-              base64 -d debug.keystore.base64 > debug.keystore
-            else
-              keytool -genkey -v \
-                -keystore debug.keystore \
-                -storepass android \
-                -alias androiddebugkey \
-                -keypass android \
-                -keyalg RSA \
-                -keysize 2048 \
-                -validity 10000 \
-                -dname "CN=Android Debug,O=Android,C=US"
-            fi
+            echo "debug.keystore not found; generating temporary Android debug keystore..."
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          else
+            echo "Existing debug.keystore found."
           fi
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew --no-daemon assembleDebug --stacktrace --console=plain
+
+      - name: Print Gradle failure diagnostics
+        if: failure()
+        run: |
+          echo "Gradle build failed. Recent build reports:"
+          find . -path "*/build/reports/*" -maxdepth 5 -type f || true
 
       - name: Verify APK output
         run: |
