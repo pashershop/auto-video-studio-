@@ -23,12 +23,12 @@ jobs:
           cache: gradle
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses and install Compile SDK 36.1
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "build-tools;36.0.0" "platforms;android-36.1"
+        uses: android-actions/setup-android@v4
+        with:
+          packages: |
+            platform-tools
+            build-tools;36.0.0
+            platforms;android-36.1
 
       - name: Ensure debug.keystore exists for Gradle debug signing
         run: |
